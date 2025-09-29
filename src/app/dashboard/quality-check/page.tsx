@@ -15,7 +15,6 @@ import {
     AlertTriangle,
     XCircle,
     TrendingUp,
-    TrendingDown,
     Thermometer,
     Droplets,
     Sun,
@@ -23,7 +22,6 @@ import {
     Leaf,
     Award,
     Calendar,
-    MapPin,
     User,
     Download,
     Filter,
@@ -31,7 +29,7 @@ import {
     Eye
 } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
-import { mockFarms, mockIoTData, mockSupplierRatings } from '@/lib/mock-data';
+import { mockFarms, mockIoTData } from '@/lib/mock-data';
 
 interface QualityCheck {
     id: string;
@@ -127,14 +125,7 @@ export default function QualityCheckPage() {
         return matchesFarm && matchesStatus && matchesSearch;
     });
 
-    const getStatusColor = (status: string) => {
-        switch (status) {
-            case 'passed': return 'bg-green-500';
-            case 'warning': return 'bg-yellow-500';
-            case 'failed': return 'bg-red-500';
-            default: return 'bg-gray-500';
-        }
-    };
+
 
     const getStatusIcon = (status: string) => {
         switch (status) {

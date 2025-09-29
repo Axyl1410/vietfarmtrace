@@ -161,17 +161,7 @@ export default function EvaluationPage() {
             return sortOrder === 'desc' ? bValue - aValue : aValue - bValue;
         });
 
-    const calculateWeightedScore = (supplier: SupplierEvaluation) => {
-        const enabledCriteria = criteria.filter(c => c.enabled);
-        const totalWeight = enabledCriteria.reduce((sum, c) => sum + c.weight, 0);
 
-        const weightedSum = enabledCriteria.reduce((sum, criterium) => {
-            const score = supplier.scores[criterium.id as keyof typeof supplier.scores] || 0;
-            return sum + (score * criterium.weight);
-        }, 0);
-
-        return Math.round(weightedSum / totalWeight);
-    };
 
     const getRankIcon = (rank: number) => {
         switch (rank) {

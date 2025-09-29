@@ -1,18 +1,20 @@
 'use client';
 
-import { redirect } from 'next/navigation';
 import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { getUserFromStorage } from '@/lib/auth';
 
 export default function Home() {
+    const router = useRouter();
+
     useEffect(() => {
         const user = getUserFromStorage();
         if (user) {
-            redirect('/dashboard');
+            router.replace('/dashboard');
         } else {
-            redirect('/auth/login');
+            router.replace('/auth/login');
         }
-    }, []);
+    }, [router]);
 
     return (
         <div className="min-h-screen flex items-center justify-center">

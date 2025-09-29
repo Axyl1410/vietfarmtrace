@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -626,9 +627,11 @@ export default function TraceabilityPage() {
                                     <div className="text-center">
                                         <Label className="text-sm text-muted-foreground">QR Code truy xuất</Label>
                                         <div className="mt-2 p-4 border rounded-lg bg-white">
-                                            <img
+                                            <Image
                                                 src={generateQRCode(selectedRecord)}
                                                 alt="QR Code"
+                                                width={128}
+                                                height={128}
                                                 className="w-32 h-32 mx-auto"
                                             />
                                         </div>
