@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
 import { navigationItems } from '@/components/dashboard/nav-items';
 import { getUserFromStorage, removeUserFromStorage, User } from '@/lib/auth';
 import { getNavLinkClasses } from '@/components/dashboard/nav-link-classes';
@@ -53,24 +52,11 @@ export default function Navbar() {
                                     <Link href={item.href} aria-current={isActive ? 'page' : undefined}>
                                         <Button
                                             size="sm"
-                                            variant="ghost"
-                                            className={cn(
-                                                getNavLinkClasses(isActive, 'navbar'),
-                                                'hover:bg-primary hover:text-white'
-                                            )}
+                                            variant={isActive ? 'secondary' : 'ghost'}
+                                            className={getNavLinkClasses(isActive, 'navbar')}
                                         >
-                                            <Icon
-                                                className={cn(
-                                                    'h-3.5 w-3.5 transition-colors',
-                                                    isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-white'
-                                                )}
-                                            />
-                                            <span
-                                                className={cn(
-                                                    'text-sm leading-none transition-colors',
-                                                    isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-white'
-                                                )}
-                                            >
+                                            <Icon className="h-3.5 w-3.5" />
+                                            <span className="text-sm leading-none">
                                                 {item.title}
                                             </span>
                                         </Button>
