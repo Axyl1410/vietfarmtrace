@@ -10,15 +10,10 @@ import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
-import { Switch } from '@/components/ui/switch';
 import {
     User,
     Building,
-    Bell,
-    Shield,
-    Smartphone,
     Mail,
-    Lock,
     Camera,
     Save,
     MapPin,
@@ -45,14 +40,6 @@ export default function SettingsPage() {
             industry: '',
             size: ''
         }
-    });
-
-    const [notifications, setNotifications] = useState({
-        emailAlerts: true,
-        smsAlerts: false,
-        pushNotifications: true,
-        weeklyReports: true,
-        marketingEmails: false
     });
 
     const { toast } = useToast();
@@ -126,13 +113,6 @@ export default function SettingsPage() {
         }
     };
 
-    const handleNotificationChange = (key: string, value: boolean) => {
-        setNotifications(prev => ({ ...prev, [key]: value }));
-        toast({
-            description: `Đã ${value ? 'bật' : 'tắt'} thông báo`,
-        });
-    };
-
     if (!user) {
         return (
             <div className="flex items-center justify-center h-full">
@@ -142,7 +122,7 @@ export default function SettingsPage() {
     }
 
     return (
-        <div className="space-y-6 animate-fade-in max-w-4xl">
+        <div className="space-y-6 animate-fade-in">
             {/* Header */}
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
@@ -156,11 +136,9 @@ export default function SettingsPage() {
                 </Badge>
             </div>
 
-            <Tabs defaultValue="profile" className="space-y-6">
-                <TabsList className="grid w-full grid-cols-4">
+            <Tabs defaultValue="profile" className="space-y-4">
+                <TabsList className="grid w-full grid-cols-2">
                     <TabsTrigger value="profile">Hồ sơ</TabsTrigger>
-                    <TabsTrigger value="notifications">Thông báo</TabsTrigger>
-                    <TabsTrigger value="security">Bảo mật</TabsTrigger>
                     <TabsTrigger value="account">Tài khoản</TabsTrigger>
                 </TabsList>
 
@@ -350,131 +328,7 @@ export default function SettingsPage() {
                     </div>
                 </TabsContent>
 
-                <TabsContent value="notifications" className="space-y-6">
-                    <Card className="shadow-green">
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-2">
-                                <Bell className="h-5 w-5" />
-                                Cài đặt thông báo
-                            </CardTitle>
-                            <CardDescription>Quản lý cách bạn nhận thông báo từ hệ thống</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                            <div className="space-y-4">
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <h4 className="font-medium">Thông báo email</h4>
-                                        <p className="text-sm text-muted-foreground">Nhận cảnh báo và thông tin quan trọng qua email</p>
-                                    </div>
-                                    <Switch
-                                        checked={notifications.emailAlerts}
-                                        onCheckedChange={(checked) => handleNotificationChange('emailAlerts', checked)}
-                                    />
-                                </div>
 
-                                <Separator />
-
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <h4 className="font-medium">Thông báo SMS</h4>
-                                        <p className="text-sm text-muted-foreground">Nhận cảnh báo khẩn cấp qua tin nhắn</p>
-                                    </div>
-                                    <Switch
-                                        checked={notifications.smsAlerts}
-                                        onCheckedChange={(checked) => handleNotificationChange('smsAlerts', checked)}
-                                    />
-                                </div>
-
-                                <Separator />
-
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <h4 className="font-medium">Thông báo đẩy</h4>
-                                        <p className="text-sm text-muted-foreground">Nhận thông báo trực tiếp trên trình duyệt</p>
-                                    </div>
-                                    <Switch
-                                        checked={notifications.pushNotifications}
-                                        onCheckedChange={(checked) => handleNotificationChange('pushNotifications', checked)}
-                                    />
-                                </div>
-
-                                <Separator />
-
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <h4 className="font-medium">Báo cáo hàng tuần</h4>
-                                        <p className="text-sm text-muted-foreground">Nhận tóm tắt hoạt động hàng tuần</p>
-                                    </div>
-                                    <Switch
-                                        checked={notifications.weeklyReports}
-                                        onCheckedChange={(checked) => handleNotificationChange('weeklyReports', checked)}
-                                    />
-                                </div>
-
-                                <Separator />
-
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <h4 className="font-medium">Email marketing</h4>
-                                        <p className="text-sm text-muted-foreground">Nhận thông tin về sản phẩm và ưu đãi mới</p>
-                                    </div>
-                                    <Switch
-                                        checked={notifications.marketingEmails}
-                                        onCheckedChange={(checked) => handleNotificationChange('marketingEmails', checked)}
-                                    />
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </TabsContent>
-
-                <TabsContent value="security" className="space-y-6">
-                    <Card className="shadow-green">
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-2">
-                                <Shield className="h-5 w-5" />
-                                Bảo mật tài khoản
-                            </CardTitle>
-                            <CardDescription>Quản lý mật khẩu và bảo mật tài khoản</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                            <div className="space-y-4">
-                                <div className="space-y-2">
-                                    <Label htmlFor="currentPassword">Mật khẩu hiện tại</Label>
-                                    <Input id="currentPassword" type="password" />
-                                </div>
-
-                                <div className="space-y-2">
-                                    <Label htmlFor="newPassword">Mật khẩu mới</Label>
-                                    <Input id="newPassword" type="password" />
-                                </div>
-
-                                <div className="space-y-2">
-                                    <Label htmlFor="confirmPassword">Xác nhận mật khẩu mới</Label>
-                                    <Input id="confirmPassword" type="password" />
-                                </div>
-
-                                <Button variant="outline">
-                                    <Lock className="w-4 h-4 mr-2" />
-                                    Đổi mật khẩu
-                                </Button>
-                            </div>
-
-                            <Separator />
-
-                            <div className="space-y-4">
-                                <h4 className="font-medium">Xác thực hai bước</h4>
-                                <p className="text-sm text-muted-foreground">
-                                    Thêm lớp bảo mật bổ sung cho tài khoản của bạn
-                                </p>
-                                <Button variant="outline">
-                                    <Smartphone className="w-4 h-4 mr-2" />
-                                    Cài đặt 2FA
-                                </Button>
-                            </div>
-                        </CardContent>
-                    </Card>
-                </TabsContent>
 
                 <TabsContent value="account" className="space-y-6">
                     <Card className="shadow-green">
