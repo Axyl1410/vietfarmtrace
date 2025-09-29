@@ -13,6 +13,7 @@ import {
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { ChevronDown } from 'lucide-react';
 
 export default function Navbar() {
     const pathname = usePathname();
@@ -71,21 +72,31 @@ export default function Navbar() {
                     {user && (
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="ghost" className="h-9 gap-3">
-                                    <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                                        <span className="text-xs font-medium text-primary">
+                                <Button
+                                    variant="ghost"
+                                    className="h-10 gap-2 px-3 transition-all duration-200 hover:bg-accent/50 hover:shadow-sm data-[state=open]:bg-accent/70 data-[state=open]:shadow-md group"
+                                >
+                                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary/20 to-primary/10 flex items-center justify-center ring-2 ring-primary/10 group-hover:ring-primary/20 transition-all duration-200">
+                                        <span className="text-xs font-semibold text-primary">
                                             {user.name.charAt(0).toUpperCase()}
                                         </span>
                                     </div>
                                     <div className="text-left hidden sm:block">
-                                        <div className="text-sm font-medium leading-tight">{user.name}</div>
-                                        <div className="text-xs text-muted-foreground leading-tight">
+                                        <div className="text-sm font-medium leading-tight group-hover:text-foreground transition-colors">
+                                            {user.name}
+                                        </div>
+                                        <div className="text-xs text-muted-foreground leading-tight group-hover:text-muted-foreground/80 transition-colors">
                                             {user.role === 'farmer' ? 'Nông dân' : 'Doanh nghiệp'}
                                         </div>
                                     </div>
+                                    <ChevronDown className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-all duration-200 group-data-[state=open]:rotate-180" />
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end" sideOffset={8} className="w-48 p-1.5 rounded-lg border bg-popover/95 backdrop-blur shadow-md">
+                            <DropdownMenuContent
+                                align="end"
+                                sideOffset={8}
+                                className="w-48 p-1.5 rounded-lg border bg-popover/95 backdrop-blur shadow-md"
+                            >
                                 <DropdownMenuItem
                                     onClick={onLogout}
                                     className="gap-2 rounded-md text-sm px-2.5 py-2 transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
