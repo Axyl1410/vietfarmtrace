@@ -7,62 +7,68 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model account {
-  id                    String    @id @default(auto()) @map("_id") @db.ObjectId
-  userId                String    @db.ObjectId
+model User {
+  id            String    @id @map("_id")
+  name          String
+  email         String
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  isAnonymous   Boolean?
+  role          String
+  banned        Boolean?  @default(false)
+  banReason     String?
+  banExpires    DateTime?
+  sessions      Session[]
+  accounts      Account[]
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id             String   @id @map("_id")
+  expiresAt      DateTime
+  token          String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  ipAddress      String?
+  userAgent      String?
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  impersonatedBy String?
+
+  @@unique([token])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id @map("_id")
   accountId             String
   providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   accessToken           String?
   refreshToken          String?
-  accessTokenExpiresAt  DateTime? @db.Date
-  refreshTokenExpiresAt DateTime? @db.Date
-  scope                 String?
   idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
   password              String?
-  createdAt             DateTime  @db.Date
-  updatedAt             DateTime  @db.Date
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
 
-  // Relations
-  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
+  @@map("account")
 }
 
-model session {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  userId    String   @db.ObjectId
-  token     String
-  expiresAt DateTime @db.Date
-  ipAddress String?
-  userAgent String?
-  createdAt DateTime @db.Date
-  updatedAt DateTime @db.Date
-
-  // Relations
-  user user @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  @@index([userId])
-}
-
-model user {
-  id            String   @id @default(auto()) @map("_id") @db.ObjectId
-  name          String
-  email         String   @unique
-  emailVerified Boolean
-  image         String?
-  createdAt     DateTime @db.Date
-  updatedAt     DateTime @db.Date
-
-  // Relations
-  accounts account[]
-  sessions session[]
-}
-
-model verification {
-  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+model Verification {
+  id         String   @id @map("_id")
   identifier String
   value      String
-  expiresAt  DateTime @db.Date
-  createdAt  DateTime @db.Date
-  updatedAt  DateTime @db.Date
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@map("verification")
 }
